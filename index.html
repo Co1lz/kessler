@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KESSLER — Zero-G Orbital Heist &amp; Re-Entry Action-Thriller</title>
+  <meta name="description" content="Official AAA concept showcase and playable Zero-G Orbital Heist vertical slice for KESSLER. Break into decaying orbital megastructures as they fracture and burn up in Earth's upper atmosphere." />
+  <meta name="theme-color" content="#04060a" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="KESSLER — Steal Everything Before The Sky Falls" />
+  <meta property="og:description" content="Prey meets Gravity. Explore the official AAA game showcase and play the live Zero-G Orbital Heist vertical slice in your browser." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== STICKY TACTICAL NAVBAR ==================== -->
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <a href="#overview" class="brand-lockup" aria-label="KESSLER Home">
+        <img src="icon.svg" alt="" class="brand-icon" />
+        <span class="brand-wordmark">KESSLER</span>
+      </a>
+
+      <div class="telemetry-pill" aria-live="off">
+        <span class="pulse-dot"></span>
+        <span>CASCADE LVL-5 // <strong id="navDebrisCounter">4,819,204</strong> FRAGMENTS</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#systems">Re-Entry Physics</a>
+        <a href="#stations">Black Sites</a>
+        <a href="#captures">Engine Captures</a>
+        <a href="#editions">Editions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="globalMuteBtn" class="btn-ghost" aria-label="Toggle Audio">SFX: ON</button>
+        <button type="button" id="navPlayBtn" class="btn-primary nav-play-btn">Play Vertical Slice</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="overview" class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow plasma">
+            <span class="pulse-dot"></span>
+            AAA First-Person Zero-G Heist &amp; Disaster Thriller
+          </span>
+          <h1 class="hero-title">KESSLER</h1>
+          <p class="hero-tagline">Steal Everything Before The Sky Falls.</p>
+          <p class="hero-desc">
+            A cascading orbital debris storm has severed Earth from space, stranding trillions inside doomed corporate black sites. Drop into fracturing megastructures minutes before atmospheric re-entry, vent rival squads into burning plasma, crack the vaults, and ride a heat-shield pod home.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="heroPlayBtn" class="btn-primary">
+              <span>▶ Launch Playable Vertical Slice</span>
+            </button>
+            <button type="button" id="heroTrailerBtn" class="btn-secondary">
+              <span>◉ Watch Tactical Briefing</span>
+            </button>
+          </div>
+
+          <div class="platform-strip">
+            <span class="platform-tag">PC // STEAM</span>
+            <span class="platform-tag">PLAYSTATION 5</span>
+            <span class="platform-tag">XBOX SERIES X|S</span>
+            <span class="platform-tag live">● BROWSER SLICE READY</span>
+          </div>
+        </div>
+
+        <!-- Live Orbital Telemetry HUD Widget -->
+        <aside class="orbital-hud-card" aria-label="Live Orbital Telemetry">
+          <div class="hud-card-header">
+            <span>TARGET TELEMETRY // AEGIS-9</span>
+            <span>ORBITAL DECAY: ACTIVE</span>
+          </div>
+
+          <div class="hud-metric-grid">
+            <div class="hud-metric">
+              <div class="hud-metric-label">Perigee Altitude</div>
+              <div class="hud-metric-val plasma" id="heroLiveAlt">123.84 km</div>
+            </div>
+            <div class="hud-metric">
+              <div class="hud-metric-label">Orbital Velocity</div>
+              <div class="hud-metric-val cyan" id="heroLiveVel">7.81 km/s</div>
+            </div>
+            <div class="hud-metric">
+              <div class="hud-metric-label">Hull Leading Edge</div>
+              <div class="hud-metric-val" id="heroLiveTemp">1,420 °C</div>
+            </div>
+            <div class="hud-metric">
+              <div class="hud-metric-label">Your Career Stash</div>
+              <div class="hud-metric-val emerald" id="siteCareerStash">₡ 0</div>
+            </div>
+          </div>
+
+          <div class="hud-card-footer">
+            <span>3 Playable Contracts Unlocked</span>
+            <a href="#stations" style="color: var(--cyan-core); font-family: var(--font-mono); font-size: 0.78rem;">SELECT TARGET →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY PILLARS & LIVE PHYSICS LAB ==================== -->
+    <section id="systems" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Core Gameplay Pillars</span>
+          <h2 class="section-title">Prey Meets Gravity At Mach 23</h2>
+          <p class="section-lead">
+            Every heist takes place aboard a physically simulated orbital structure losing altitude in real time. Use microgravity, explosive decompression, and atmospheric deceleration as weapons.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01 // DYNAMIC RE-ENTRY PHYSICS</div>
+            <h3>Shifting Gravity Vectors</h3>
+            <p>
+              Stations begin in calm zero-G drift—then groan, tilt, and shear apart as thermospheric drag takes hold. Today’s corridor wall becomes tomorrow’s superheated floor mid-firefight.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">02 // VACUUM &amp; MOMENTUM COMBAT</div>
+            <h3>Weaponize Decompression</h3>
+            <p>
+              Anchor yourself with high-tension grapple tethers or magnetic boots, then shatter reinforced observation glass to vacuum-flush entire security squads out into roaring re-entry plasma.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">03 // THE ORBITAL DECAY CLOCK</div>
+            <h3>Greed vs. Disintegration</h3>
+            <p>
+              No artificial timers—only orbital mechanics. Push deeper into sovereign vaults as hull plates buckle white-hot, or cut your losses and punch out in the last heat-shield drop pod.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Re-Entry Physics Sandbox -->
+        <div class="physics-lab">
+          <div class="lab-top">
+            <div class="lab-title-group">
+              <h3>Interactive Re-Entry Telemetry Sandbox</h3>
+              <p>Drag orbital altitude or shatter the viewport below to preview how station physics transform during a drop.</p>
+            </div>
+            <div class="lab-readouts">
+              <span class="lab-chip">ALT: <strong id="labAltVal" style="color: var(--cyan-core);">122.0 KM</strong></span>
+              <span class="lab-chip">DECEL: <strong id="labGForceVal">0.04 G</strong></span>
+              <span class="lab-chip">SKIN: <strong id="labHullTempVal" style="color: var(--plasma-bright);">310 °C</strong></span>
+              <span class="lab-chip" id="labPhaseBadge" style="color: var(--cyan-core);">PHASE 1: MICROGRAVITY</span>
+            </div>
+          </div>
+
+          <div class="lab-canvas-wrap">
+            <canvas id="physicsLabCanvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="slider-group">
+              <label for="altitudeSlider">
+                <span>ORBITAL ALTITUDE SIMULATOR</span>
+                <span>135 KM (ORBIT) → 74 KM (BREAKUP)</span>
+              </label>
+              <input type="range" id="altitudeSlider" min="74" max="135" value="122" step="1" />
+            </div>
+
+            <div class="lab-preset-btns">
+              <button type="button" class="btn-ghost" data-alt-preset="128">128 km // Micro-G</button>
+              <button type="button" class="btn-ghost" data-alt-preset="96">96 km // Plasma Shear</button>
+              <button type="button" class="btn-ghost" data-alt-preset="77">77 km // Hull Breakup</button>
+              <button type="button" id="labVentBtn" class="btn-secondary" style="padding: 0.55rem 1rem; font-size: 0.84rem;">
+                ⚡ Shatter Viewport
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLACK-SITE TARGET DOSSIER ==================== -->
+    <section id="stations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow plasma">Contract Dossier // Direct Launch</span>
+          <h2 class="section-title">Choose Your Doomed Megastructure</h2>
+          <p class="section-lead">
+            Inspect orbital schematics, security countermeasures, and vault manifests—then deploy straight into that station in the playable browser vertical slice.
+          </p>
+        </div>
+
+        <div class="dossier-layout">
+          <div class="station-list" role="tablist" aria-label="Target Stations">
+            <button type="button" class="station-tab active" data-station="0" role="tab" aria-selected="true">
+              <div class="station-tab-top">
+                <span>CONTRACT 01 // STANDARD</span>
+                <span>₡ 4.2M MAX</span>
+              </div>
+              <h4>Aegis-9 Black Site</h4>
+              <p>Defense research relay with panoramic observation glass ideal for tactical vacuum flushes.</p>
+            </button>
+
+            <button type="button" class="station-tab" data-station="1" role="tab" aria-selected="false">
+              <div class="station-tab-top">
+                <span>CONTRACT 02 // HARD</span>
+                <span>₡ 8.8M MAX</span>
+              </div>
+              <h4>Helios Sovereign Ring</h4>
+              <p>Off-world private bullion repository guarded by rival Syndicate boarders and laser turrets.</p>
+            </button>
+
+            <button type="button" class="station-tab" data-station="2" role="tab" aria-selected="false">
+              <div class="station-tab-top">
+                <span>CONTRACT 03 // EXTREME</span>
+                <span>₡ 14.6M MAX</span>
+              </div>
+              <h4>Icarus Bio-Ark</h4>
+              <p>Already grazing the Karman line at 104 km. Extreme G-shear, heavy war-drones, massive payout.</p>
+            </button>
+          </div>
+
+          <div class="blueprint-panel">
+            <div class="blueprint-canvas-box">
+              <canvas id="blueprintCanvas"></canvas>
+            </div>
+
+            <div>
+              <h3 id="stationTitle" style="font-family: var(--font-display); font-size: 1.75rem; text-transform: uppercase;">AEGIS-9 // ORBITAL BLACK SITE</h3>
+              <p id="stationLore" style="color: var(--text-muted); font-size: 0.96rem; margin-top: 0.3rem;">
+                Abandoned DARPA-corp signal station caught in a steep inclination decay. Features one Primary Quantum Black-Box and two high-yield Prototype Vaults flanking brittle observation decks.
+              </p>
+            </div>
+
+            <div class="station-specs">
+              <div class="spec-box">
+                <span>ENTRY PERIGEE</span>
+                <strong id="stationPerigee" style="color: var(--cyan-core);">124.0 KM</strong>
+              </div>
+              <div class="spec-box">
+                <span>MAX VAULT PAYOUT</span>
+                <strong id="stationPayout" style="color: var(--plasma-bright);">₡ 4,200,000</strong>
+              </div>
+              <div class="spec-box">
+                <span>HOSTILE PRESENCE</span>
+                <strong id="stationThreat">SENTINEL DRONES</strong>
+              </div>
+              <div class="spec-box">
+                <span>VAULT TARGETS</span>
+                <strong id="stationVaultCount">1 CORE + 2 BONUS</strong>
+              </div>
+            </div>
+
+            <div class="blueprint-actions">
+              <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">
+                FULL KEYBOARD + MOUSE &amp; MOBILE TOUCH SUPPORTED
+              </span>
+              <button type="button" id="deployStationBtn" class="btn-primary">
+                Deploy To Aegis-9 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== IN-ENGINE VISUAL CAPTURES ==================== -->
+    <section id="captures" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Real-Time Procedural Engine Dioramas</span>
+          <h2 class="section-title">Moments Before Atmospheric Breakup</h2>
+          <p class="section-lead">
+            Live real-time rendered scenes from the KESSLER visual direction. Click any capture to inspect full-screen.
+          </p>
+        </div>
+
+        <div class="captures-grid">
+          <article class="capture-card" data-diorama="0" tabindex="0" role="button" aria-label="Expand Thermosphere Tether Drop scene">
+            <div class="capture-viewport">
+              <canvas id="diorama0"></canvas>
+              <span class="capture-badge">CAM-01 // EXTERIOR EVA</span>
+              <span class="capture-expand">⤢ EXPAND</span>
+            </div>
+            <div class="capture-info">
+              <h3>Thermosphere Tether Drop</h3>
+              <p>Anchored by a 40-meter aramid winch line as ionized plasma wraps around a fracturing solar truss 94 km above the Pacific.</p>
+            </div>
+          </article>
+
+          <article class="capture-card" data-diorama="1" tabindex="0" role="button" aria-label="Expand Explosive Viewport Breach scene">
+            <div class="capture-viewport">
+              <canvas id="diorama1"></canvas>
+              <span class="capture-badge">CAM-02 // VAULT PROMENADE</span>
+              <span class="capture-expand">⤢ EXPAND</span>
+            </div>
+            <div class="capture-info">
+              <h3>Explosive Viewport Breach</h3>
+              <p>Three rounds through laminated quartz turns 101 kPa cabin pressure into a lethal hurricane flushing drones into the wake.</p>
+            </div>
+          </article>
+
+          <article class="capture-card" data-diorama="2" tabindex="0" role="button" aria-label="Expand Heat-Shield Pod Ejection scene">
+            <div class="capture-viewport">
+              <canvas id="diorama2"></canvas>
+              <span class="capture-badge">CAM-03 // BREAKUP LINE 76 KM</span>
+              <span class="capture-expand">⤢ EXPAND</span>
+            </div>
+            <div class="capture-info">
+              <h3>Heat-Shield Pod Separation</h3>
+              <p>Twin ablative extraction pods punch clear milliseconds before Helios Ring’s central reactor spine shears in two.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDITIONS SHOWCASE ==================== -->
+    <section id="editions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow plasma">AAA Concept Editions</span>
+          <h2 class="section-title">Gear Up For Orbital Drop</h2>
+          <p class="section-lead">
+            Explore the flagship release tiers for KESSLER—or jump straight into the free browser vertical slice anytime.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <article class="edition-card">
+            <div>
+              <div class="edition-tier">Tier 01</div>
+              <h3 class="edition-name">Standard Edition</h3>
+              <div class="edition-price">$69.99</div>
+              <ul class="edition-list">
+                <li>Full Single-Player Campaign (14 Orbital Megastructures)</li>
+                <li> Endless Sandbox Heist &amp; Custom Decay Challenge Mode</li>
+                <li>"Kessler Pioneer" EVA Visor Shader</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary wishlist-btn" data-edition="Standard Edition">
+              Wishlist Concept
+            </button>
+          </article>
+
+          <article class="edition-card featured">
+            <span class="edition-ribbon">MOST POPULAR</span>
+            <div>
+              <div class="edition-tier">Tier 02</div>
+              <h3 class="edition-name">Drop-Breaker Deluxe</h3>
+              <div class="edition-price">$89.99</div>
+              <ul class="edition-list">
+                <li>Everything in Standard Edition</li>
+                <li>Expansion Pass: <em>"Lagrange Graveyard"</em> &amp; <em>"Lunar Slingshot"</em></li>
+                <li> Ablative Gold Exo-Rig &amp; Prototype Arc-Harpoon Skin</li>
+                <li>Interactive Digital Artbook &amp; Dynamic Re-Entry OST</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary wishlist-btn" data-edition="Drop-Breaker Deluxe Edition">
+              Reserve Deluxe Concept
+            </button>
+          </article>
+
+          <article class="edition-card">
+            <div>
+              <div class="edition-tier">Tier 03</div>
+              <h3 class="edition-name">Collector's Pod</h3>
+              <div class="edition-price">$199.99</div>
+              <ul class="edition-list">
+                <li>Everything in Drop-Breaker Deluxe Edition</li>
+                <li>1:12 Die-Cast Illuminated Heat-Shield Drop Pod Replica</li>
+                <li>Woven Kevlar Mission Patch &amp; Steelbook Blueprint Case</li>
+                <li>Serialized Aegis-9 Black-Box Data Core USB Prop</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary wishlist-btn" data-edition="Collector's Pod Edition">
+              Reserve Collector Concept
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-main); font-family: var(--font-display); letter-spacing: 0.14em;">KESSLER // ORBITAL DROP-OPS</strong>
+        <p>Original AAA Game Concept Showcase &amp; Playable HTML5 Canvas Vertical Slice.</p>
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <a href="#overview" class="btn-ghost">↑ Top</a>
+        <button type="button" id="footerPlayBtn" class="btn-primary" style="padding: 0.55rem 1.1rem; font-size: 0.86rem;">Play Vertical Slice</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TACTICAL BRIEFING CINEMA MODAL ==================== -->
+  <div id="briefingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Tactical Briefing Trailer">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span>IN-ENGINE TACTICAL BRIEFING // THE 2094 KESSLER CASCADE</span>
+        <button type="button" id="closeBriefingBtn" class="btn-ghost" style="padding: 0.25rem 0.65rem;">✕ CLOSE</button>
+      </div>
+      <div class="cinema-stage">
+        <canvas id="briefingCanvas"></canvas>
+        <div class="subtitle-bar" id="briefingSubtitle">
+          Initializing orbital telemetry feed...
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="briefingTimecode" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">00:00 / 00:24</span>
+        <div style="display: flex; gap: 0.65rem;">
+          <button type="button" id="replayBriefingBtn" class="btn-ghost">↻ Replay</button>
+          <button type="button" id="briefingLaunchGameBtn" class="btn-primary" style="padding: 0.55rem 1.15rem; font-size: 0.86rem;">▶ Play Drop-01 Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DIORAMA LIGHTBOX MODAL ==================== -->
+  <div id="lightboxModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Engine Capture Viewer">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span id="lightboxTitle">CAM-01 // EXTERIOR EVA</span>
+        <button type="button" id="closeLightboxBtn" class="btn-ghost" style="padding: 0.25rem 0.65rem;">✕ CLOSE</button>
+      </div>
+      <div class="cinema-stage">
+        <canvas id="lightboxCanvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <p id="lightboxDesc" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBanner" class="site-toast" hidden role="status" aria-live="polite"></div>
+
+  <!-- ==================== FULL-SCREEN PLAYABLE VERTICAL SLICE ==================== -->
+  <div id="gameOverlay" class="game-overlay" hidden role="application" aria-label="KESSLER Playable Zero-G Heist Vertical Slice">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="visor-hud">
+      <!-- Top Visor Telemetry -->
+      <div class="hud-top-bar">
+        <div class="hud-box hud-left-suit">
+          <div class="hud-station-tag" id="hudStationName">AEGIS-9 BLACK SITE</div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; margin-bottom:3px;">
+            <span>EVA RIG INTEGRITY</span>
+            <strong id="hudHpText">100%</strong>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill" id="hudHpBar"></div>
+          </div>
+          <div class="suit-systems-row">
+            <span class="sys-pill" id="hudMagStatus">MAG-BOOTS: OFF</span>
+            <span class="sys-pill" id="hudTetherStatus">TETHER: READY</span>
+          </div>
+        </div>
+
+        <div class="hud-box hud-center-decay">
+          <div class="decay-alt-row">
+            <span class="decay-alt-num" id="hudAltitude">124.0 KM</span>
+            <span class="decay-phase" id="hudPhaseLabel">MICRO-G</span>
+          </div>
+          <div class="decay-bar-track">
+            <div class="decay-bar-fill" id="hudDecayBar"></div>
+          </div>
+          <div class="decay-sub" id="hudGVector">BREAKUP AT 75.0 KM // DECEL: 0.02 G</div>
+        </div>
+
+        <div class="hud-box hud-right-loot">
+          <div class="hud-btn-row">
+            <button type="button" id="gameMuteBtn" class="hud-mini-btn">SFX: ON</button>
+            <button type="button" id="gameRestartBtn" class="hud-mini-btn">↻ RETRY</button>
+            <button type="button" id="gameExitBtn" class="hud-mini-btn exit">✕ EXIT</button>
+          </div>
+          <div class="loot-readout">
+            <div class="loot-credits" id="hudLootVal">₡ 0</div>
+            <div id="hudVaultsVal" style="color: var(--text-muted);">VAULTS: 0 / 3</div>
+            <div id="hudObjective" style="color: var(--cyan-core);">OBJ: CRACK PRIMARY CORE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Prompts & Controls -->
+      <div class="hud-bottom-area">
+        <div id="hudToast" class="hud-event-banner" hidden>VACUUM FLUSH +₡250,000!</div>
+        <div id="hudPrompt" class="hud-prompt" hidden>[F] HOLD TO CRACK CORPORATE VAULT</div>
+
+        <div class="controls-help-bar">
+          <strong>WASD</strong> RCS Thrusters &nbsp;•&nbsp;
+          <strong>LMB</strong> Pulse Breacher (Shoot Glass to Vent!) &nbsp;•&nbsp;
+          <strong>RMB / E</strong> Grapple Tether &nbsp;•&nbsp;
+          <strong>SPACE</strong> Mag-Boots &nbsp;•&nbsp;
+          <strong>F</strong> Crack Vault / Board Drop Pod
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div class="touch-controls" id="touchControls">
+          <div class="touch-stick-zone" id="touchMoveZone">
+            <div class="touch-stick-knob" id="touchMoveKnob"></div>
+          </div>
+          <div class="touch-action-cluster">
+            <button type="button" class="touch-btn fire" id="touchFireBtn">FIRE</button>
+            <button type="button" class="touch-btn" id="touchTetherBtn">TETHER</button>
+            <button type="button" class="touch-btn" id="touchMagBtn">MAG-BOOT</button>
+            <button type="button" class="touch-btn" id="touchUseBtn">USE / POD</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Complete / Failed Debrief -->
+    <div id="gameDebrief" class="debrief-modal" hidden>
+      <div class="debrief-card">
+        <span class="eyebrow plasma" id="debriefBadge">EXTRACTION CONFIRMED</span>
+        <h2 id="debriefTitle">DROP POD CLEARED</h2>
+        <p id="debriefSummary" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+
+        <div class="debrief-stats">
+          <div class="debrief-stat">
+            <span>HAUL EXTRACTED</span>
+            <strong id="debriefHaul" style="color: var(--plasma-bright);">₡ 0</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>EXTRACTION ALTITUDE</span>
+            <strong id="debriefAlt" style="color: var(--cyan-core);">92.4 KM</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>VAULTS CRACKED</span>
+            <strong id="debriefVaults">0 / 3</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>VACUUM FLUSHES</span>
+            <strong id="debriefFlushes" style="color: var(--emerald);">0</strong>
+          </div>
+        </div>
+
+        <div class="debrief-actions">
+          <button type="button" id="debriefNextBtn" class="btn-primary">Next Contract →</button>
+          <button type="button" id="debriefRetryBtn" class="btn-secondary">↻ Drop Again</button>
+          <button type="button" id="debriefExitBtn" class="btn-ghost">Return to Site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="site.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

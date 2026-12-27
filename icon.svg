@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#111927"/>
+      <stop offset="100%" stop-color="#05070b"/>
+    </radialGradient>
+    <linearGradient id="plasma" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff2e1a"/>
+      <stop offset="55%" stop-color="#ff771a"/>
+      <stop offset="100%" stop-color="#ffd25a"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2be4ff"/>
+      <stop offset="100%" stop-color="#0088cc"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <!-- Earth atmospheric horizon arc -->
+  <path d="M14 96 C 44 68, 84 68, 114 96" stroke="url(#plasma)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Fractured orbital ring -->
+  <ellipse cx="64" cy="58" rx="42" ry="18" transform="rotate(-24 64 58)" stroke="url(#cyan)" stroke-width="4" stroke-dasharray="58 14 26 12"/>
+  <!-- Debris shards -->
+  <rect x="92" y="28" width="7" height="7" transform="rotate(28 92 28)" fill="#ff9d2e"/>
+  <rect x="26" y="42" width="5" height="5" transform="rotate(15 26 42)" fill="#2be4ff"/>
+  <rect x="82" y="76" width="5" height="5" transform="rotate(42 82 76)" fill="#ff5e1a"/>
+  <!-- Stylized K / Drop-Breaker reticle -->
+  <path d="M48 34 V78 M48 56 L76 34 M56 50 L80 78" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
