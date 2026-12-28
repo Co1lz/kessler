@@ -1,0 +1,137 @@
+/* ==========================================================================
+   KESSLER — UI Pack Adapter: 01 Orbital Sci-Fi
+   Maps KESSLER's CSS variables & components to the Orbital Sci-Fi pack.
+   ========================================================================== */
+
+:root {
+  --bg-void: var(--ui-bg);
+  --bg-deep: var(--ui-bg-accent);
+  --bg-panel: var(--ui-surface);
+  --bg-panel-solid: #091220;
+  --border-dim: var(--ui-border);
+  --border-cyan: var(--ui-border-strong);
+  --border-plasma: rgba(255, 106, 26, 0.62);
+
+  --plasma-core: var(--ui-secondary);
+  --plasma-bright: var(--ui-accent);
+  --plasma-glow: rgba(255, 106, 26, 0.36);
+  --cyan-core: var(--ui-primary);
+  --cyan-glow: rgba(43, 228, 255, 0.28);
+  --crimson: var(--ui-danger);
+  --emerald: var(--ui-success);
+
+  --text-main: var(--ui-text);
+  --text-muted: var(--ui-text-muted);
+  --text-dim: var(--ui-text-dim);
+
+  --font-display: var(--ui-font-display);
+  --font-sans: var(--ui-font-body);
+  --font-mono: var(--ui-font-mono);
+}
+
+.site-nav {
+  background: rgba(5, 9, 18, 0.9);
+  border-bottom: 1px solid rgba(43, 228, 255, 0.38);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(43, 228, 255, 0.22);
+}
+
+.telemetry-pill,
+.platform-tag,
+.lab-chip,
+.sys-pill {
+  border-radius: 2px;
+  border: 1px solid rgba(43, 228, 255, 0.42);
+  background: rgba(9, 17, 30, 0.88);
+  font-family: var(--ui-font-mono);
+  clip-path: polygon(0 5px, 5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
+}
+
+.orbital-hud-card,
+.pillar-card,
+.physics-lab,
+.blueprint-panel,
+.capture-card,
+.edition-card,
+.modal-box,
+.debrief-card,
+.hud-box {
+  border: 1px solid rgba(43, 228, 255, 0.38);
+  border-radius: 2px;
+  background-color: var(--ui-surface);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(43, 228, 255, 0.025) 3px,
+    rgba(43, 228, 255, 0.025) 4px
+  );
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(43, 228, 255, 0.35);
+  clip-path: polygon(
+    0 12px, 12px 0,
+    calc(100% - 12px) 0, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 12px) 100%,
+    12px 100%, 0 calc(100% - 12px)
+  );
+}
+
+.station-tab,
+.spec-box,
+.hud-metric {
+  border-radius: 2px;
+  border-color: rgba(43, 228, 255, 0.28);
+  background: rgba(6, 13, 24, 0.86);
+}
+
+.station-tab.active,
+.station-tab:hover {
+  border-color: var(--ui-primary);
+  box-shadow: inset 3px 0 0 var(--ui-primary), 0 0 16px rgba(43, 228, 255, 0.22);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.nav-play-btn,
+.hud-mini-btn {
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+.btn-primary,
+.nav-play-btn {
+  background: linear-gradient(135deg, #2be4ff 0%, #0ea5e9 100%);
+  color: #02101a;
+  border: 1px solid #79f0ff;
+  box-shadow: 0 0 18px rgba(43, 228, 255, 0.38);
+}
+
+.btn-secondary {
+  border-color: var(--ui-secondary);
+  background: rgba(255, 106, 26, 0.16);
+  color: #ffcfb3;
+}
+
+.btn-secondary:hover {
+  background: var(--ui-secondary);
+  color: #140800;
+  box-shadow: 0 0 18px rgba(255, 106, 26, 0.45);
+}
+
+.hp-track,
+.decay-bar-track {
+  border-radius: 2px;
+  border: 1px solid rgba(43, 228, 255, 0.35);
+  background: rgba(2, 8, 16, 0.9);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+.site-toast,
+.hud-event-banner,
+.hud-prompt {
+  border-radius: 2px;
+  border-color: rgba(43, 228, 255, 0.45);
+  border-left: 3px solid var(--ui-primary);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 14px rgba(43, 228, 255, 0.2);
+}

@@ -1,0 +1,193 @@
+/* ==========================================================================
+   UI Pack 01 — Orbital Sci-Fi (theme.css)
+   Hard-vacuum tactical HUD: void navy, cryo-cyan, plasma amber,
+   chamfered clip-path corners, hairline telemetry grids, monospace readouts.
+   ========================================================================== */
+
+:root {
+  --ui-bg: #050912;
+  --ui-bg-accent: #0b1526;
+  --ui-surface: rgba(9, 17, 30, 0.88);
+  --ui-surface-alt: rgba(14, 25, 44, 0.92);
+  --ui-surface-raised: #13223b;
+  --ui-surface-sunken: rgba(3, 7, 14, 0.82);
+  --ui-backdrop: rgba(2, 6, 12, 0.8);
+
+  --ui-text: #eaf4ff;
+  --ui-text-muted: #8ea9c9;
+  --ui-text-dim: #526b8a;
+  --ui-text-on-accent: #031018;
+
+  --ui-primary: #2be4ff;
+  --ui-primary-hover: #79f0ff;
+  --ui-primary-soft: rgba(43, 228, 255, 0.14);
+  --ui-secondary: #ff6a1a;
+  --ui-secondary-soft: rgba(255, 106, 26, 0.16);
+  --ui-accent: #ffaa33;
+
+  --ui-success: #26f7a5;
+  --ui-warning: #ffaa33;
+  --ui-danger: #ff3158;
+  --ui-info: #2be4ff;
+
+  --ui-hp: #ff3158;
+  --ui-hp-2: #ff7a6b;
+  --ui-shield: #2be4ff;
+  --ui-shield-2: #9af4ff;
+  --ui-mana: #ff6a1a;
+  --ui-mana-2: #ffbb55;
+  --ui-xp: #26f7a5;
+  --ui-xp-2: #8effd0;
+
+  --ui-rarity-common: #647d9b;
+  --ui-rarity-rare: #2be4ff;
+  --ui-rarity-epic: #c084fc;
+  --ui-rarity-legendary: #ffaa33;
+
+  --ui-border: rgba(43, 228, 255, 0.28);
+  --ui-border-strong: rgba(43, 228, 255, 0.62);
+  --ui-border-width: 1px;
+  --ui-radius: 2px;
+  --ui-radius-sm: 2px;
+  --ui-radius-lg: 2px;
+  --ui-radius-pill: 2px;
+  --ui-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+  --ui-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --ui-glow: 0 0 18px rgba(43, 228, 255, 0.28);
+  --ui-focus-ring: 0 0 0 2px rgba(43, 228, 255, 0.65), 0 0 14px rgba(43, 228, 255, 0.35);
+
+  --ui-font-display: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
+  --ui-font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ui-font-mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  --ui-letter-spacing-display: 0.08em;
+}
+
+body {
+  background-color: var(--ui-bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(43, 228, 255, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 85% 90%, rgba(255, 106, 26, 0.1) 0%, transparent 42%),
+    linear-gradient(rgba(43, 228, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 228, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Chamfered tactical containers */
+.ui-panel,
+.ui-window,
+.ui-modal,
+.ui-dialogue,
+.ui-hud-bar {
+  clip-path: polygon(
+    0 12px, 12px 0,
+    calc(100% - 12px) 0, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 12px) 100%,
+    12px 100%, 0 calc(100% - 12px)
+  );
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(43, 228, 255, 0.025) 3px,
+    rgba(43, 228, 255, 0.025) 4px
+  );
+}
+
+.ui-panel::before,
+.ui-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ui-primary), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ui-window-header {
+  text-transform: uppercase;
+  font-size: 0.86rem;
+  background: linear-gradient(90deg, rgba(43, 228, 255, 0.14), rgba(14, 25, 44, 0.92));
+  border-bottom: 1px solid rgba(43, 228, 255, 0.4);
+}
+
+.ui-btn {
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  clip-path: polygon(0 6px, 6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+  border-color: rgba(43, 228, 255, 0.45);
+}
+
+.ui-btn-primary {
+  background: linear-gradient(135deg, #2be4ff 0%, #0ea5e9 100%);
+  color: #02101a;
+  box-shadow: 0 0 18px rgba(43, 228, 255, 0.34);
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #79f0ff 0%, #2be4ff 100%);
+  box-shadow: 0 0 24px rgba(43, 228, 255, 0.55);
+}
+
+.ui-btn-secondary {
+  border-color: var(--ui-secondary);
+  color: #ffcfb3;
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background: var(--ui-secondary);
+  color: #140800;
+  box-shadow: 0 0 18px rgba(255, 106, 26, 0.45);
+}
+
+.ui-stat-pill,
+.ui-currency {
+  border-color: rgba(43, 228, 255, 0.32);
+  font-family: var(--ui-font-mono);
+}
+
+.ui-combo-badge {
+  border-color: var(--ui-secondary);
+  background: rgba(255, 106, 26, 0.16);
+  color: var(--ui-accent);
+  box-shadow: 0 0 14px rgba(255, 106, 26, 0.28);
+}
+
+.ui-bar-track {
+  height: 12px;
+  border-color: rgba(43, 228, 255, 0.35);
+  background: rgba(2, 8, 16, 0.9);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+.ui-bar-fill {
+  box-shadow: 0 0 10px rgba(43, 228, 255, 0.35);
+}
+
+.ui-slot {
+  border-width: 1px;
+  clip-path: polygon(0 7px, 7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(11, 22, 38, 0.9), rgba(4, 9, 18, 0.95));
+}
+
+.ui-slot.is-selected {
+  box-shadow: inset 0 0 18px rgba(255, 170, 51, 0.35);
+}
+
+.ui-dialogue-portrait {
+  border-width: 1px;
+  border-color: var(--ui-primary);
+  box-shadow: inset 0 0 18px rgba(43, 228, 255, 0.22);
+}
+
+.ui-toast {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 12px rgba(43, 228, 255, 0.16);
+}
+
+.ui-table th {
+  color: var(--ui-primary);
+  border-bottom: 1px solid rgba(43, 228, 255, 0.4);
+}

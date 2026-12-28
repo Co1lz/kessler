@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <rect width="640" height="240" fill="#050912"/>
+  <g stroke="rgba(43,228,255,0.08)" stroke-width="1">
+    <path d="M0 40H640M0 80H640M0 120H640M0 160H640M0 200H640"/>
+    <path d="M80 0V240M160 0V240M240 0V240M320 0V240M400 0V240M480 0V240M560 0V240"/>
+  </g>
+
+  <!-- Chamfered 9-slice frame preview -->
+  <g transform="translate(24,24)">
+    <polygon points="14,0 186,0 200,14 200,96 186,110 14,110 0,96 0,14"
+             fill="rgba(12,24,42,0.9)" stroke="#2be4ff" stroke-width="1.5"/>
+    <path d="M0 24V14L14 0H28M172 0H186L200 14V24M200 86V96L186 110H172M28 110H14L0 96V86"
+          fill="none" stroke="#ff6a1a" stroke-width="2.5"/>
+    <line x1="16" y1="28" x2="184" y2="28" stroke="rgba(43,228,255,0.35)" stroke-width="1"/>
+    <text x="16" y="19" fill="#2be4ff" font-family="Consolas,monospace" font-size="10" letter-spacing="2">FRAME // 9-SLICE</text>
+    <text x="16" y="54" fill="#eaf4ff" font-family="Consolas,monospace" font-size="11">ALT: 412.8 KM</text>
+    <text x="16" y="72" fill="#8ea9c9" font-family="Consolas,monospace" font-size="10">VEL: 7.66 KM/S</text>
+    <rect x="16" y="84" width="120" height="8" fill="#07101f" stroke="#2be4ff" stroke-width="1"/>
+    <rect x="18" y="86" width="84" height="4" fill="#2be4ff"/>
+  </g>
+
+  <!-- Tactical Target Reticle -->
+  <g transform="translate(320,82)">
+    <circle r="48" fill="none" stroke="#2be4ff" stroke-width="1.5" stroke-dasharray="12 6"/>
+    <circle r="30" fill="none" stroke="rgba(255,106,26,0.85)" stroke-width="1.5"/>
+    <circle r="4" fill="#ff6a1a"/>
+    <path d="M-60 0H-36M36 0H60M0 -60V-36M0 36V60" stroke="#2be4ff" stroke-width="1.8"/>
+    <path d="M-40 -26V-40H-26M26 -40H40V-26M40 26V40H26M-26 40H-40V26" fill="none" stroke="#eaf4ff" stroke-width="1.5"/>
+    <text x="0" y="72" text-anchor="middle" fill="#8ea9c9" font-family="Consolas,monospace" font-size="9" letter-spacing="2">RETICLE LOCK</text>
+  </g>
+
+  <!-- Telemetry Badges & Dividers -->
+  <g transform="translate(420,28)">
+    <polygon points="8,0 196,0 188,28 0,28" fill="rgba(43,228,255,0.16)" stroke="#2be4ff" stroke-width="1.2"/>
+    <text x="98" y="18" text-anchor="middle" fill="#2be4ff" font-family="Consolas,monospace" font-size="11" letter-spacing="2">SYSTEM NOMINAL</text>
+
+    <polygon points="8,42 196,42 188,70 0,70" fill="rgba(255,106,26,0.18)" stroke="#ff6a1a" stroke-width="1.2"/>
+    <text x="98" y="60" text-anchor="middle" fill="#ffaa33" font-family="Consolas,monospace" font-size="11" letter-spacing="2">THRUSTER WARN</text>
+
+    <g transform="translate(0,92)">
+      <path d="M0 6H58L66 0H130L138 6H196" fill="none" stroke="#2be4ff" stroke-width="1.5"/>
+      <circle cx="98" cy="0" r="3" fill="#ff6a1a"/>
+      <text x="98" y="22" text-anchor="middle" fill="#526b8a" font-family="Consolas,monospace" font-size="9" letter-spacing="2">HUD DIVIDER BAR</text>
+    </g>
+  </g>
+
+  <!-- Bottom Telemetry Strip -->
+  <g transform="translate(24,182)">
+    <polygon points="0,0 580,0 592,12 592,34 12,34 0,22" fill="rgba(9,17,30,0.9)" stroke="rgba(43,228,255,0.4)" stroke-width="1"/>
+    <rect x="18" y="12" width="10" height="10" fill="#26f7a5"/>
+    <text x="38" y="21" fill="#eaf4ff" font-family="Consolas,monospace" font-size="11" letter-spacing="1.5">ORBITAL SCI-FI UI PACK // VECTOR DECORATION SHEET</text>
+    <text x="572" y="21" text-anchor="end" fill="#2be4ff" font-family="Consolas,monospace" font-size="10">v1.0</text>
+  </g>
+</svg>
